@@ -1,3 +1,4 @@
+# Re-run after correcting segmented source archive
 name: DotaMind Windows Bootstrap Build
 
 on:
@@ -22,13 +23,9 @@ jobs:
           $parts = @(".source/part00.txt")
           $segments = @(Get-ChildItem ".source" -Filter "seg*.txt" | Sort-Object Name)
           if ($segments.Count -ne 17) { throw "Expected 17 source segments; found $($segments.Count)" }
-          foreach ($segment in $segments) {
-            $parts += $segment.FullName
-          }
+          foreach ($segment in $segments) { $parts += $segment.FullName }
           $encoded = ""
-          foreach ($part in $parts) {
-            $encoded += (Get-Content -LiteralPath $part -Raw).Trim()
-          }
+          foreach ($part in $parts) { $encoded += (Get-Content -LiteralPath $part -Raw).Trim() }
           if ($encoded.Length -ne 83064) { throw "Unexpected base64 length: $($encoded.Length)" }
           $bytes = [Convert]::FromBase64String($encoded)
           $zipPath = Join-Path $env:RUNNER_TEMP "DotaMind-AI-source.zip"
