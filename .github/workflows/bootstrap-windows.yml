@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -87,3 +87,16 @@ jobs:
           path: dist/*Portable.exe
           if-no-files-found: error
           retention-days: 14
+
+
+      - name: Publish public GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.3.1
+          name: DotaMind Akatsuki 1.3.1
+          body: |
+            Portable Windows x64 build of DotaMind Akatsuki 1.3.1.
+            Download the EXE below and run it on Windows.
+          files: dist/*Portable.exe
+          overwrite_files: true
+          make_latest: true
