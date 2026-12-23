@@ -69,7 +69,7 @@ jobs:
         run: npm run test:runtime
 
       - name: Build portable Windows executable
-        run: npm run dist:win
+        run: npm run dist:win -- --publish never
 
       - name: Verify packaged executable
         shell: pwsh
